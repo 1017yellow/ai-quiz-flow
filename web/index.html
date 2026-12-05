@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4f6ef7">
+<title>AI 题库工作流</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <button class="topbar-btn" id="btn-back" hidden>← 返回</button>
+    <h1 class="topbar-title" id="view-title">AI 题库工作流</h1>
+    <span class="topbar-timer" id="topbar-timer" hidden></span>
+  </header>
+
+  <main id="main">
+    <!-- 首页 -->
+    <section class="view" id="view-home">
+      <div class="stats-row" id="home-stats"></div>
+
+      <div class="card">
+        <h2 class="card-title">刷题设定</h2>
+        <div class="setting-row">
+          <label class="switch-label">
+            <span>立即判断对错</span>
+            <input type="checkbox" id="set-immediate" checked>
+            <span class="switch"></span>
+          </label>
+        </div>
+        <div class="setting-row" id="row-autonext">
+          <label class="text-label">答对后自动进入下一题
+            <input type="number" id="set-autonext" value="3" min="0.1" step="0.1" class="input-num"> 秒
+          </label>
+        </div>
+        <div class="setting-row">
+          <label class="switch-label">
+            <span>限时模式</span>
+            <input type="checkbox" id="set-timer">
+            <span class="switch"></span>
+          </label>
+          <label class="text-label" id="row-timermin" hidden>
+            <input type="number" id="set-timermin" value="30" min="1" class="input-num"> 分钟
+          </label>
+        </div>
+        <div class="setting-row">
+          <label class="switch-label">
+            <span>题目乱序</span>
+            <input type="checkbox" id="shuffle-q">
+            <span class="switch"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <label class="switch-label">
+            <span>选项乱序</span>
+            <input type="checkbox" id="shuffle-opt">
+            <span class="switch"></span>
+          </label>
+        </div>
+        <div class="setting-row setting-col">
+          <span class="text-label">刷题范围</span>
+          <div class="range-picker" id="range-picker">
+            <label><input type="radio" name="range" value="all" checked> 全部题目</label>
+            <label><input type="radio" name="range" value="range"> 序号区间
+              <input type="number" id="range-from" class="input-num" min="1" placeholder="从"> -
+              <input type="number" id="range-to" class="input-num" min="1" placeholder="到">
+            </label>
+            <label><input type="radio" name="range" value="percent"> 百分比（按目录配比）</label>
+          </div>
+          <div id="dir-alloc-editor" hidden class="alloc-editor">
+            <label class="text-label">总题数
+              <input type="number" id="dir-total" class="input-num" min="1" value="20"> 题
+            </label>
+            <div id="dir-alloc-list"></div>
+            <div id="dir-alloc-sum" class="alloc-sum"></div>
+            <p class="hint">勾选目录并填百分比，加起来必须正好 100%；勾「高频易错」后该目录按错误次数优先出易错题（默认 70%，可改）。</p>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="btn-start">开始刷题</button>
+      </div>
+
+      <div class="grid-nav">
+        <button class="nav-tile" id="nav-import">📥 导入题库</button>
+        <button class="nav-tile" id="nav-catalog">📚 目录</button>
+        <button class="nav-tile" id="nav-wrong">❌ 错题本</button>
+        <button class="nav-tile" id="nav-history">📊 历史记录</button>
+      </div>
+
+      <div class="card" id="card-import">
+        <h2 class="card-title">导入题库</h2>
+        <p class="hint">把 AI 输出的内容原样粘贴到下面（带 ```json 围栏也能导），或选择 .json / .txt 文件。模板见 <a href="#" id="link-prompt">导入模板</a>。</p>
+        <textarea id="import-text" rows="8" placeholder='粘贴 AI 输出的 JSON，例如：
+{
+  "questions": [
+    { "stem": "…", "optionA": "…", "correctAnswer": "A" }
+  ]
+}'></textarea>
+        <div class="btn-row">
+          <label class="btn btn-ghost">选择文件<input type="file" id="import-file" accept=".json,.txt" hidden></label>
+          <button class="btn btn-primary" id="btn-import">导入</button>
+        </div>
+        <div id="import-result" class="import-result"></div>
+        <details class="prompt-box">
+          <summary>查看 AI 导入模板（点开复制给 AI）</summary>
+          <pre id="prompt-template"></pre>
+          <button class="btn btn-ghost" id="btn-copy-prompt">复制模板</button>
+        </details>
+      </div>
+    </section>
+
+    <!-- 刷题页 -->
+    <section class="view" id="view-quiz" hidden>
+      <div class="quiz-progress">
+        <span id="quiz-pos">第 1 题</span>
+        <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
+        <span id="quiz-total"></span>
+      </div>
+      <div class="card question-card">
+        <div class="q-meta" id="quiz-meta"></div>
+        <div class="q-stem" id="quiz-stem"></div>
+        <div class="q-options" id="quiz-options"></div>
+        <div class="feedback" id="quiz-feedback" hidden></div>
+        <div class="btn-row quiz-actions" id="quiz-actions"></div>
+      </div>
+      <div class="answer-sheet" id="answer-sheet"></div>
+    </section>
+
+    <!-- 结果页 -->
+    <section class="view" id="view-result" hidden>
+      <div class="card result-card" id="result-card"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-result-home">返回首页</button>
+        <button class="btn btn-ghost" id="btn-result-again">再来一轮</button>
+      </div>
+    </section>
+
+    <!-- 目录（树形管理） -->
+    <section class="view" id="view-catalog" hidden><div id="catalog-list"></div></section>
+
+    <!-- 错题本 -->
+    <section class="view" id="view-wrong" hidden>
+      <div id="wrong-list"></div>
+      <div class="btn-row"><button class="btn btn-ghost" id="btn-clear-wrong">清空错题本</button></div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section class="view" id="view-history" hidden><div id="history-list"></div></section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+  <div class="modal-mask" id="modal-mask" hidden><div class="modal" id="modal"></div></div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/importer.js"></script>
+<script src="js/dirs.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

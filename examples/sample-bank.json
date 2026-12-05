@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "stem": "1. 安全生产工作的最终目标是什么？",
+      "optionA": "提高生产效率",
+      "optionB": "保障人民群众生命财产安全",
+      "optionC": "降低企业成本",
+      "optionD": "增加企业利润",
+      "correctAnswer": "B",
+      "explanation": "安全生产工作的最终目标是保障人民群众生命财产安全。",
+      "number": 1,
+      "category": "安全生产法规"
+    },
+    {
+      "stem": "2. 生产经营单位的（）对本单位的安全生产工作全面负责。",
+      "optionA": "安全管理人员",
+      "optionB": "班组长",
+      "optionC": "主要负责人",
+      "optionD": "工会主席",
+      "correctAnswer": "C",
+      "explanation": "《安全生产法》规定，生产经营单位的主要负责人对本单位的安全生产工作全面负责。",
+      "number": 2,
+      "category": "安全生产法规"
+    },
+    {
+      "stem": "3. 从业人员发现直接危及人身安全的紧急情况时，有权（）。",
+      "optionA": "停止作业或者在采取可能的应急措施后撤离作业场所",
+      "optionB": "继续作业并报告",
+      "optionC": "自行处理隐患",
+      "optionD": "等待上级指示",
+      "correctAnswer": "A",
+      "explanation": "从业人员发现直接危及人身安全的紧急情况时，有权停止作业或者在采取可能的应急措施后撤离作业场所。",
+      "number": 3,
+      "category": "安全生产法规"
+    },
+    {
+      "stem": "4. 我国安全生产方针是「安全第一、（）、综合治理」。",
+      "optionA": "效率优先",
+      "optionB": "预防为主",
+      "optionC": "质量为本",
+      "optionD": "环保优先",
+      "correctAnswer": "B",
+      "explanation": "安全生产方针：安全第一、预防为主、综合治理。",
+      "number": 4,
+      "category": "安全生产法规"
+    },
+    {
+      "stem": "5. 生产经营单位新建、改建、扩建工程项目的安全设施，必须与主体工程（）。",
+      "optionA": "同时设计、同时施工、同时投入生产和使用",
+      "optionB": "先后设计、同时施工",
+      "optionC": "先施工后设计",
+      "optionD": "投入生产后再建设",
+      "correctAnswer": "A",
+      "explanation": "即「三同时」制度：同时设计、同时施工、同时投入生产和使用。",
+      "number": 5,
+      "category": "安全生产法规"
+    }
+  ]
+}
